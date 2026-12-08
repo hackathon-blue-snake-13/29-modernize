@@ -9,18 +9,22 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 ## COBOL Files Summary
 
 ### 1. **data.cob** - Data Management Module
+
 **Purpose:** Central data storage and manipulation module for account balance information.
 
 **Key Responsibilities:**
+
 - Maintains student account balance in persistent storage
 - Provides read and write operations for account data
 - Acts as the data layer for the account management system
 
 **Key Functions:**
+
 - `READ` Operation: Retrieves the current account balance from storage
 - `WRITE` Operation: Updates the account balance in storage
 
 **Data Structures:**
+
 - `STORAGE-BALANCE`: Primary storage location for account balance (PIC 9(6)V99)
   - Format: 6 digits with 2 decimal places
   - Default value: 1000.00
@@ -28,6 +32,7 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 - `BALANCE`: Linkage section variable for passing balance data
 
 **Business Rules:**
+
 - Initial balance is set to 1000.00 for all accounts
 - Balance is maintained as a numeric value with exactly 2 decimal places
 - All balance operations must go through this module to ensure data consistency
@@ -35,14 +40,17 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 ---
 
 ### 2. **main.cob** - Main Menu and Controller Program
+
 **Purpose:** Entry point for the Account Management System; provides the user interface and orchestrates program flow.
 
 **Key Responsibilities:**
+
 - Displays an interactive menu for account operations
 - Accepts user input and routes requests to appropriate modules
 - Manages the application lifecycle and user session flow
 
 **Key Functions:**
+
 - Menu Display: Shows available options to the user
   - Option 1: View Account Balance
   - Option 2: Credit Account (deposit funds)
@@ -52,14 +60,16 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 - Session Management: Continues program execution until user selects exit
 
 **Menu Operations:**
+
 | Choice | Operation | Description |
-|--------|-----------|-------------|
+| -------- | ----------- | ------------- |
 | 1 | TOTAL | Display current account balance |
 | 2 | CREDIT | Add funds to account |
 | 3 | DEBIT | Remove funds from account |
 | 4 | EXIT | Terminate the program |
 
 **Business Rules:**
+
 - User must select a valid option (1-4)
 - Invalid selections display an error message and re-prompt the user
 - Program continues until user explicitly chooses to exit
@@ -68,9 +78,11 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 ---
 
 ### 3. **operations.cob** - Business Logic and Transaction Processing
+
 **Purpose:** Implements core business logic for all account transactions and operations.
 
 **Key Responsibilities:**
+
 - Processes balance inquiries, credit, and debit transactions
 - Communicates with the Data module to persist changes
 - Validates transactions before execution
@@ -79,11 +91,13 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 **Key Functions:**
 
 #### `TOTAL` - View Account Balance
+
 - Retrieves current balance from DataProgram
 - Displays balance to user
 - No balance modification
 
 #### `CREDIT` - Credit Account (Deposit)
+
 - Prompts user for credit amount
 - Retrieves current balance
 - Adds credit amount to current balance
@@ -91,6 +105,7 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 - Displays confirmation with new balance
 
 #### `DEBIT` - Debit Account (Withdrawal)
+
 - Prompts user for debit amount
 - Retrieves current balance
 - Validates sufficient funds availability
@@ -103,6 +118,7 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
   - No balance modification
 
 **Data Structures:**
+
 - `OPERATION-TYPE`: Operation to perform (TOTAL, CREDIT, DEBIT)
 - `AMOUNT`: Transaction amount entered by user (PIC 9(6)V99)
 - `FINAL-BALANCE`: Current account balance being processed
@@ -112,34 +128,40 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 ## Student Account Business Rules
 
 ### Account Structure
+
 - Each student account maintains a numeric balance with 2 decimal places
 - Accounts are initialized with a default balance of $1000.00
 
 ### Transaction Rules
 
 #### Balance Inquiry
+
 - Read-only operation
 - Does not modify account balance
 - Provides immediate feedback to user
 
 #### Credit Transactions (Deposits)
+
 - Accepts any positive numeric amount
 - Always succeeds if amount is valid
 - Updates balance immediately
 - Balance = Previous Balance + Credit Amount
 
 #### Debit Transactions (Withdrawals)
+
 - Requires sufficient available balance
 - Fails if requested amount exceeds current balance
 - Prevents overdrafts
 - Balance = Previous Balance - Debit Amount (only if sufficient funds)
 
 ### Data Integrity
+
 - All balance modifications must be persisted through the DataProgram module
 - Balance values are always maintained with 2 decimal places (monetary format)
 - No concurrent transaction handling; operations are sequential
 
 ### Error Handling
+
 - Invalid menu choices are caught and re-prompted
 - Insufficient funds errors prevent transaction execution
 - All operations provide user feedback via DISPLAY statements
@@ -148,7 +170,7 @@ This documentation provides a comprehensive guide to the COBOL-based Account Man
 
 ## System Architecture
 
-```
+```text
 ┌─────────────────────────────────┐
 │   MainProgram (main.cob)         │
 │   - User Interface               │
