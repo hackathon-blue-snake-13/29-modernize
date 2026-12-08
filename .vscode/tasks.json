@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run COBOL Account App",
+			"type": "shell",
+			"command": "cobc -x src/cobol/main.cob src/cobol/operations.cob src/cobol/data.cob -o accountsystem && ./accountsystem",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
